@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AECOM Privacy Operations — PIA · DPIA · LIA · TIA Intake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:    #1A1A1A;
+      --char:     #2C2C2C;
+      --mid:      #5A5A5A;
+      --light:    #9A9A9A;
+      --ulight:   #B8B8B8;
+      --border:   #D8D8D8;
+      --bg:       #F5F5F5;
+      --bg-soft:  #FAFAFA;
+      --surface:  #FFFFFF;
+      --red:      #E8291C;
+      --red-dk:   #B81E14;
+      --red-soft: #FDF0EF;
+      --amber:    #C66200;
+      --amber-soft: #FEF5EA;
+      --gold:     #BC8E2E;
+      --gold-soft: #FFFBE6;
+      --green:    #1A7A4A;
+      --green-soft: #E3F5EC;
+      --blue:     #1A5CB5;
+      --blue-soft: #EEF4FD;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--char); font-size: 14.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    code, .mono { font-family: 'Roboto Mono', monospace; }
+
+    /* ───── Header bar ───── */
+    .topbar { background: var(--black); color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.1); }
+    .topbar-brand { font-size: 14px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+    .topbar-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.2); }
+    .topbar-product { font-size: 12.5px; color: #B8B8B8; }
+    .topbar-actions { margin-left: auto; display: flex; gap: 10px; align-items: center; font-size: 12px; color: #888; }
+    .topbar-actions a { color: var(--ulight); text-decoration: none; padding: 6px 12px; border-radius: 4px; transition: all .15s; }
+    .topbar-actions a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* ───── Layout ───── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 28px 60px; }
+
+    /* ───── Landing page tiles ───── */
+    .landing-hero { background: var(--surface); border-radius: 12px; padding: 36px 40px; margin-bottom: 20px; border: 1px solid var(--border); }
+    .landing-hero h1 { font-size: 28px; font-weight: 700; color: var(--black); margin-bottom: 8px; letter-spacing: -0.5px; }
+    .landing-hero h1 .accent { color: var(--red); }
+    .landing-hero p { font-size: 14px; color: var(--mid); max-width: 760px; line-height: 1.6; }
+    .landing-hero .meta-bar { margin-top: 16px; display: flex; gap: 18px; font-size: 11.5px; color: var(--light); }
+    .landing-hero .meta-bar span { display: flex; align-items: center; gap: 5px; }
+
+    .template-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .template-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; cursor: pointer; transition: all .15s; position: relative; overflow: hidden; }
+    .template-tile:hover { border-color: var(--red); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .template-tile .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--red); }
+    .template-tile .tile-key { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; color: var(--red); letter-spacing: 2px; }
+    .template-tile .tile-name { font-size: 18px; font-weight: 700; color: var(--black); margin-top: 6px; line-height: 1.25; }
+    .template-tile .tile-sub { font-size: 12px; color: var(--mid); margin-top: 6px; line-height: 1.4; }
+    .template-tile .tile-stats { display: flex; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EEE; }
+    .template-tile .tile-stat { font-size: 11px; color: var(--light); }
+    .template-tile .tile-stat strong { display: block; font-size: 16px; color: var(--black); font-family: 'Roboto Mono', monospace; font-weight: 600; }
+    .template-tile .tile-when { background: var(--bg-soft); border-radius: 6px; padding: 8px 10px; font-size: 11.5px; color: var(--char); margin-top: 12px; line-height: 1.45; }
+    .template-tile .tile-when strong { color: var(--black); }
+    .template-tile .start-btn { margin-top: 14px; background: var(--black); color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; text-align: center; }
+
+    /* ───── Info panel (Privacy Office overview) ───── */
+    .info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
+    .info-panel h2 { font-size: 14px; font-weight: 700; color: var(--red); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .info-panel .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .info-panel .info-item { font-size: 12.5px; color: var(--char); line-height: 1.5; }
+    .info-panel .info-item strong { display: block; color: var(--black); font-weight: 600; margin-bottom: 3px; }
+
+    /* ───── Assessment form ───── */
+    .assess-header { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 26px; margin-bottom: 16px; display: flex; align-items: center; gap: 20px; }
+    .assess-header .back-btn { background: var(--bg); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 12.5px; color: var(--mid); font-family: inherit; }
+    .assess-header .back-btn:hover { background: #EAEAEA; color: var(--black); }
+    .assess-header .h-text { flex: 1; }
+    .assess-header .h-key { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; color: var(--red); letter-spacing: 2px; }
+    .assess-header h2 { font-size: 22px; font-weight: 700; color: var(--black); margin-top: 4px; }
+    .assess-header .h-sub { font-size: 12.5px; color: var(--mid); margin-top: 4px; }
+
+    .assess-layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
+    @media (max-width: 1100px) { .assess-layout { grid-template-columns: 1fr; } .sticky-panel { position: static !important; } }
+
+    .form-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+    .form-section-header { padding: 14px 22px; background: var(--bg-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .form-section-header h3 { font-size: 14px; font-weight: 700; color: var(--black); }
+    .form-section-header .sect-meta { font-size: 11.5px; color: var(--light); font-weight: 500; }
+    .form-section-body { padding: 16px 22px 22px; }
+    .form-section.collapsed .form-section-body { display: none; }
+    .form-section .toggle-icon { font-size: 12px; color: var(--mid); transition: transform .15s; }
+    .form-section.collapsed .toggle-icon { transform: rotate(-90deg); }
+
+    /* Intake fields (Process Setup) */
+    .intake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .intake-grid .full { grid-column: 1 / -1; }
+    .intake-field label { display: block; font-size: 11px; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .intake-field label.required::after { content: ' *'; color: var(--red); }
+    .intake-field input, .intake-field textarea, .intake-field select { width: 100%; font-family: inherit; font-size: 13.5px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 6px; outline: none; background: var(--surface); transition: border-color .15s; }
+    .intake-field input:focus, .intake-field textarea:focus, .intake-field select:focus { border-color: var(--red); }
+    .intake-field textarea { resize: vertical; min-height: 60px; font-family: inherit; }
+    .intake-field .field-error { font-size: 11.5px; color: var(--red); margin-top: 3px; display: none; }
+    .intake-field.error input, .intake-field.error textarea, .intake-field.error select { border-color: var(--red); }
+    .intake-field.error .field-error { display: block; }
+
+    /* Questions */
+    .question-row { border-bottom: 1px solid #EEE; padding: 14px 0; }
+    .question-row:last-child { border-bottom: none; }
+    .question-top { display: grid; grid-template-columns: 80px 1fr 230px; gap: 14px; align-items: start; }
+    .qid-badge { font-family: 'Roboto Mono', monospace; font-size: 11.5px; font-weight: 700; color: var(--black); background: var(--bg); padding: 5px 8px; border-radius: 4px; text-align: center; height: fit-content; }
+    .question-text { font-size: 13.5px; color: var(--char); line-height: 1.5; padding-top: 2px; }
+    .answer-select { font-family: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; outline: none; background: var(--surface); width: 100%; cursor: pointer; transition: border-color .15s; }
+    .answer-select:focus { border-color: var(--red); }
+    .answer-select.answered { background: var(--blue-soft); border-color: var(--blue); }
+
+    /* Inline scoring feedback */
+    .question-feedback { display: none; margin-top: 10px; margin-left: 94px; padding: 10px 14px; background: var(--bg-soft); border-left: 3px solid var(--mid); border-radius: 0 6px 6px 0; }
+    .question-feedback.shown { display: block; }
+    .question-feedback.critical { background: var(--red-soft); border-left-color: var(--red); }
+    .question-feedback.high { background: var(--amber-soft); border-left-color: var(--amber); }
+    .question-feedback.medium { background: var(--gold-soft); border-left-color: var(--gold); }
+    .question-feedback.low { background: var(--green-soft); border-left-color: var(--green); }
+    .question-feedback .fb-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 11.5px; }
+    .question-feedback .fb-stat { font-family: 'Roboto Mono', monospace; font-weight: 600; color: var(--mid); }
+    .question-feedback .fb-stat strong { color: var(--black); }
+    .fb-level { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fb-level.critical { background: var(--red); color: #fff; }
+    .fb-level.high { background: var(--amber); color: #fff; }
+    .fb-level.medium { background: var(--gold); color: #fff; }
+    .fb-level.low { background: var(--green); color: #fff; }
+    .fb-mitigation { font-size: 12px; color: var(--char); line-height: 1.5; }
+    .fb-mitigation-label { font-weight: 700; color: var(--black); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+
+    /* Notes */
+    .question-notes { margin-top: 10px; margin-left: 94px; display: none; }
+    .question-notes.shown { display: block; }
+    .question-notes textarea { width: 100%; font-family: inherit; font-size: 12.5px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 6px; outline: none; resize: vertical; min-height: 50px; }
+    .question-notes label { font-size: 10.5px; font-weight: 600; color: var(--light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; display: block; }
+
+    /* Sticky summary panel */
+    .sticky-panel { position: sticky; top: 16px; }
+    .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+    .summary-card h3 { font-size: 11.5px; font-weight: 700; color: var(--red); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .progress-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mid); margin-bottom: 8px; }
+    .progress-row strong { color: var(--black); font-family: 'Roboto Mono', monospace; font-size: 14px; }
+    .progress-bar { background: var(--bg); border-radius: 4px; height: 6px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-fill { background: var(--red); height: 100%; transition: width .25s; width: 0; }
+    .risk-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; font-size: 12.5px; border-bottom: 1px dashed #EEE; }
+    .risk-row:last-child { border-bottom: none; }
+    .risk-row .risk-label { font-weight: 500; color: var(--char); display: flex; align-items: center; gap: 6px; }
+    .risk-row .risk-label .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .risk-row .risk-count { font-family: 'Roboto Mono', monospace; font-weight: 600; color: var(--black); }
+    .dot.critical { background: var(--red); }
+    .dot.high { background: var(--amber); }
+    .dot.medium { background: var(--gold); }
+    .dot.low { background: var(--green); }
+    .outcome-box { margin-top: 14px; padding: 12px 14px; border-radius: 6px; }
+    .outcome-box.critical { background: var(--red-soft); border-left: 3px solid var(--red); }
+    .outcome-box.high { background: var(--amber-soft); border-left: 3px solid var(--amber); }
+    .outcome-box.medium { background: var(--gold-soft); border-left: 3px solid var(--gold); }
+    .outcome-box.low { background: var(--green-soft); border-left: 3px solid var(--green); }
+    .outcome-box.none { background: var(--bg); border-left: 3px solid var(--light); }
+    .outcome-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mid); margin-bottom: 4px; }
+    .outcome-level { font-size: 16px; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+    .outcome-action { font-size: 11.5px; color: var(--char); line-height: 1.4; }
+
+    .submit-btn { width: 100%; font-family: inherit; font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 8px; border: none; background: var(--red); color: #fff; cursor: pointer; transition: background .15s; }
+    .submit-btn:hover:not(:disabled) { background: var(--red-dk); }
+    .submit-btn:disabled { background: var(--ulight); cursor: not-allowed; }
+    .submit-btn.secondary { background: var(--surface); color: var(--mid); border: 1px solid var(--border); margin-top: 8px; }
+    .submit-btn.secondary:hover:not(:disabled) { background: var(--bg); color: var(--black); }
+
+    /* Confirmation page */
+    .confirm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px 36px; max-width: 760px; margin: 16px auto; }
+    .confirm-card .check { width: 56px; height: 56px; background: var(--green-soft); color: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 16px; font-weight: 600; }
+    .confirm-card h2 { font-size: 22px; font-weight: 700; color: var(--black); margin-bottom: 8px; }
+    .confirm-card .submission-id { font-family: 'Roboto Mono', monospace; font-size: 18px; font-weight: 700; color: var(--red); margin: 14px 0; padding: 10px 14px; background: var(--red-soft); border-radius: 6px; display: inline-block; }
+    .confirm-card .approval-banner { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0; }
+    .confirm-card .approval-banner strong { color: var(--amber); display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .confirm-card .approval-banner p { font-size: 13px; color: var(--char); line-height: 1.55; }
+    .confirm-card .findings-summary { margin: 20px 0; }
+    .confirm-card .findings-summary h3 { font-size: 13px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+    .findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .findings-cell { padding: 10px 12px; border-radius: 6px; text-align: center; }
+    .findings-cell .fc-num { font-size: 22px; font-weight: 700; font-family: 'Roboto Mono', monospace; line-height: 1; }
+    .findings-cell .fc-label { font-size: 10.5px; color: var(--mid); margin-top: 4px; font-weight: 500; }
+    .findings-cell.critical { background: var(--red-soft); } .findings-cell.critical .fc-num { color: var(--red); }
+    .findings-cell.high { background: var(--amber-soft); } .findings-cell.high .fc-num { color: var(--amber); }
+    .findings-cell.medium { background: var(--gold-soft); } .findings-cell.medium .fc-num { color: var(--gold); }
+    .findings-cell.low { background: var(--green-soft); } .findings-cell.low .fc-num { color: var(--green); }
+
+    .top-mitigations { background: var(--bg-soft); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+    .top-mitigations h4 { font-size: 11.5px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+    .mit-item { padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 12px; line-height: 1.5; }
+    .mit-item:last-child { border-bottom: none; }
+    .mit-qid { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--black); margin-right: 6px; }
+    .mit-pill { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; }
+    .mit-pill.critical { background: var(--red); color: #fff; }
+    .mit-pill.high { background: var(--amber); color: #fff; }
+    .mit-action { display: block; margin-top: 4px; color: var(--char); }
+
+    /* Config modal */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 9999; }
+    .modal.shown { display: flex; }
+    .modal-body { background: var(--surface); border-radius: 12px; padding: 28px 32px; max-width: 620px; width: 92%; max-height: 88vh; overflow-y: auto; }
+    .modal-body h2 { font-size: 18px; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+    .modal-body p { font-size: 13px; color: var(--mid); margin-bottom: 14px; line-height: 1.5; }
+    .modal-body label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--light); margin: 12px 0 5px; }
+    .modal-body input { width: 100%; font-family: inherit; font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; outline: none; }
+    .modal-body input:focus { border-color: var(--red); }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+    .modal-actions button { font-family: inherit; font-size: 13px; padding: 9px 16px; border-radius: 6px; cursor: pointer; }
+    .btn-secondary { background: var(--bg); color: var(--mid); border: 1px solid var(--border); }
+    .btn-primary { background: var(--black); color: #fff; border: none; font-weight: 600; }
+
+    .setup-instructions { font-size: 12px; color: var(--mid); background: var(--bg-soft); border-radius: 6px; padding: 12px 14px; margin: 12px 0; }
+    .setup-instructions summary { cursor: pointer; font-weight: 600; color: var(--black); padding: 4px 0; }
+    .setup-instructions ol { margin: 8px 0 0 20px; }
+    .setup-instructions li { margin: 6px 0; line-height: 1.5; }
+    .setup-instructions code { background: var(--surface); padding: 1px 5px; border-radius: 3px; font-size: 11px; border: 1px solid var(--border); display: inline-block; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--black); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; z-index: 9999; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .toast.shown { display: block; animation: slideIn .25s ease-out; }
+    .toast.error { background: var(--red); }
+    .toast.success { background: var(--green); }
+    @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .footer { text-align: center; color: var(--light); font-size: 11.5px; margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--border); }
+    .footer a { color: var(--mid); text-decoration: none; }
+    .footer a:hover { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-brand">AECOM</div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-product">Global Privacy Operations</div>
+    <div class="topbar-actions">
+      <a href="#" onclick="event.preventDefault();showConfig()">⚙️ Configure</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ LANDING VIEW ═══════════════════════ -->
+  <div id="view-landing" class="view active">
+    <div class="container">
+      <div class="landing-hero">
+        <h1>Privacy <span class="accent">Assessment Intake</span></h1>
+        <p>Standardized intake for privacy assessments — Privacy Impact Assessment, Data Protection Impact Assessment, Legitimate Interest Assessment, and Transfer Impact Assessment. Each assessment auto-scores responses against a 5×5 likelihood × impact rubric and surfaces mitigation actions based on applicable law and AECOM policies. Completed assessments are submitted to the AECOM Privacy Office for review and approval before the business process or system may proceed.</p>
+        <div class="meta-bar">
+          <span>📋 Globally compliant — GDPR · UK GDPR · DPDP · CCPA/CPRA · LGPD · PIPL · PIPEDA · UAE PDPL · Quebec Law 25 · Multi-state US</span>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <h2>How this works</h2>
+        <div class="info-grid">
+          <div class="info-item"><strong>1. Select template</strong>Choose the right assessment based on your processing risk profile.</div>
+          <div class="info-item"><strong>2. Answer questions</strong>Use the dropdowns. The interface scores in real-time and shows mitigation actions inline.</div>
+          <div class="info-item"><strong>3. Submit</strong>Your assessment is sent to privacyquestions@aecom.com and saved to SharePoint with a unique reference number.</div>
+          <div class="info-item"><strong>4. Await approval</strong>The Privacy Office reviews. You may not proceed with the business process or system until approved.</div>
+        </div>
+      </div>
+
+      <div class="template-grid" id="template-grid"></div>
+
+      <div class="footer">
+        AECOM Global Privacy Office · privacyquestions@aecom.com · Confidential
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ ASSESSMENT VIEW ═══════════════════════ -->
+  <div id="view-assessment" class="view">
+    <div class="container">
+      <div class="assess-header">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+        <div class="h-text">
+          <div class="h-key" id="assess-key"></div>
+          <h2 id="assess-title"></h2>
+          <div class="h-sub" id="assess-sub"></div>
+        </div>
+      </div>
+
+      <div class="assess-layout">
+        <div>
+          <!-- Process Setup -->
+          <div class="form-section" id="setup-section">
+            <div class="form-section-header" onclick="toggleSection('setup-section')">
+              <h3>1. Process Setup <span class="sect-meta">— required information about the process being assessed</span></h3>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="form-section-body">
+              <div class="intake-grid">
+                <div class="intake-field"><label class="required">Process Name</label><input type="text" id="f-processName" required><div class="field-error">Required</div></div>
+                <div class="intake-field"><label>Process ID / Reference</label><input type="text" id="f-processId"></div>
+                <div class="intake-field"><label class="required">Business Unit / Department</label><input type="text" id="f-businessUnit" required><div class="field-error">Required</div></div>
+                <div class="intake-field"><label>Status</label><select id="f-status"><option>Draft</option><option>In Review</option><option>Ready for Privacy Office Review</option></select></div>
+                <div class="intake-field"><label class="required">Process Owner (Name)</label><input type="text" id="f-ownerName" required><div class="field-error">Required</div></div>
+                <div class="intake-field"><label>Process Owner (Role)</label><input type="text" id="f-ownerRole"></div>
+                <div class="intake-field"><label class="required">Process Owner (Email)</label><input type="email" id="f-ownerEmail" required><div class="field-error">Valid email required</div></div>
+                <div class="intake-field"><label class="required">Submitted By (Email)</label><input type="email" id="f-submitterEmail" required><div class="field-error">Valid email required</div></div>
+                <div class="intake-field full"><label class="required">Purpose of Processing</label><textarea id="f-purpose" rows="2" placeholder="Describe the business purpose in 2-3 sentences" required></textarea><div class="field-error">Required</div></div>
+                <div class="intake-field full"><label>Brief Process Description</label><textarea id="f-description" rows="3" placeholder="Describe how data flows through the process"></textarea></div>
+                <div class="intake-field"><label>Systems / Applications Involved</label><input type="text" id="f-systems" placeholder="e.g., Workday, ADP, M365"></div>
+                <div class="intake-field"><label>Data Subject Locations</label><input type="text" id="f-locations" placeholder="e.g., EU, UK, India, US"></div>
+                <div class="intake-field"><label>Estimated Number of Data Subjects</label><input type="text" id="f-volume" placeholder="e.g., ~5,000"></div>
+                <div class="intake-field"><label>Duration of Processing</label><input type="text" id="f-duration" placeholder="One-off / Ongoing / Until purpose fulfilled"></div>
+                <div class="intake-field full"><label>Linked Assessments (PIA/DPIA/LIA/TIA references)</label><input type="text" id="f-linked"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assessment sections dynamically rendered here -->
+          <div id="assessment-sections"></div>
+        </div>
+
+        <!-- Sticky right summary -->
+        <div class="sticky-panel">
+          <div class="summary-card">
+            <h3>Progress</h3>
+            <div class="progress-row">Answered: <strong id="progress-answered">0</strong>/<strong id="progress-total">0</strong></div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+          <div class="summary-card">
+            <h3>Risk Breakdown</h3>
+            <div class="risk-row"><span class="risk-label"><span class="dot critical"></span>Critical</span><span class="risk-count" id="r-critical">0</span></div>
+            <div class="risk-row"><span class="risk-label"><span class="dot high"></span>High</span><span class="risk-count" id="r-high">0</span></div>
+            <div class="risk-row"><span class="risk-label"><span class="dot medium"></span>Medium</span><span class="risk-count" id="r-medium">0</span></div>
+            <div class="risk-row"><span class="risk-label"><span class="dot low"></span>Low</span><span class="risk-count" id="r-low">0</span></div>
+            <div class="outcome-box none" id="outcome-box">
+              <div class="outcome-label">Overall Risk Level</div>
+              <div class="outcome-level" id="outcome-level">Not yet assessed</div>
+              <div class="outcome-action" id="outcome-action">Begin answering questions to determine risk level.</div>
+            </div>
+          </div>
+          <button class="submit-btn" id="submit-btn" onclick="submitAssessment()" disabled>Submit to Privacy Office</button>
+          <button class="submit-btn secondary" onclick="downloadDraft()">📄 Download Draft (JSON)</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        AECOM Global Privacy Office · privacyquestions@aecom.com · Confidential
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ CONFIRMATION VIEW ═══════════════════════ -->
+  <div id="view-confirm" class="view">
+    <div class="container">
+      <div class="confirm-card">
+        <div class="check">✓</div>
+        <h2>Assessment submitted</h2>
+        <p style="color: var(--mid); font-size: 14px;">Your assessment has been transmitted to the AECOM Privacy Office.</p>
+        <div class="submission-id mono" id="conf-id"></div>
+
+        <div class="approval-banner">
+          <strong>⚠ Privacy Office Approval Required</strong>
+          <p>This assessment must be reviewed and approved by the AECOM Privacy Office before the business process or system can proceed. The Privacy Office will contact <span id="conf-submitter"></span> at the email on file. Until approval is granted, the process must remain on hold.</p>
+        </div>
+
+        <div class="findings-summary">
+          <h3>Initial Findings — Auto-Scored</h3>
+          <div class="findings-grid" id="conf-findings"></div>
+          <div style="font-size: 12.5px; color: var(--mid); margin-bottom: 10px;">
+            <strong style="color: var(--char);">Overall Risk Level: </strong><span id="conf-overall"></span><br>
+            <strong style="color: var(--char);">Recommended Action: </strong><span id="conf-action"></span>
+          </div>
+        </div>
+
+        <div class="top-mitigations" id="top-mitigations" style="display: none;">
+          <h4>Top mitigations / remediations from this submission</h4>
+          <div id="mit-list"></div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--mid); margin: 20px 0 4px;"><strong style="color: var(--char);">Submission distribution:</strong></div>
+        <ul style="font-size: 12.5px; color: var(--char); margin-left: 20px; line-height: 1.7;">
+          <li>📧 Email sent to <strong>privacyquestions@aecom.com</strong> with subject: <code id="conf-subject"></code></li>
+          <li>📁 Full report saved to the Privacy Office SharePoint site</li>
+          <li>📋 Submitter copy available via the download button below</li>
+        </ul>
+
+        <div style="display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap;">
+          <button class="submit-btn" style="flex: 1; min-width: 180px;" onclick="downloadFinalReport()">📄 Download Submission Copy</button>
+          <button class="submit-btn secondary" style="flex: 1; min-width: 180px;" onclick="startNew()">← Submit Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ CONFIG MODAL ═══════════════════════ -->
+  <div class="modal" id="config-modal">
+    <div class="modal-body">
+      <h2>Configure Submission Endpoint</h2>
+      <p>Submissions are POSTed to a Power Automate flow that generates the Word report, saves it to SharePoint, and emails the Privacy Office. Paste the flow URL below.</p>
+
+      <label>Power Automate Flow URL</label>
+      <input type="text" id="cfg-flow-url" placeholder="https://...powerautomate.com/...invoke?api-version=1">
+
+      <label>Submitter Display Name (saved to your browser, used in submissions)</label>
+      <input type="text" id="cfg-display-name" placeholder="e.g., Tina Bunn">
+
+      <details class="setup-instructions">
+        <summary>⚡ Power Automate flow setup (click for full instructions)</summary>
+        <p>Build a single flow that accepts the submission, generates a Word docx, saves to SharePoint, and emails the Privacy Office:</p>
+        <ol>
+          <li><strong>Trigger:</strong> "When an HTTP request is received" — Authentication: Anyone (or restricted via API key header)</li>
+          <li><strong>Request body JSON schema</strong>: see the JSON the frontend posts — includes <code>submissionId</code>, <code>templateType</code>, <code>processInfo</code>, <code>answers</code> array, <code>summary</code></li>
+          <li><strong>Action 1 — Populate Word template:</strong> use "Populate a Microsoft Word template" connector. Upload a Word template with content controls for: SubmissionId, TemplateType, ProcessName, ProcessOwner, Purpose, RiskBreakdown, AnswersTable, MitigationsTable, SubmittedAt</li>
+          <li><strong>Action 2 — Save to SharePoint:</strong> "Create file" — Site: HRD-GlobalPrivacyInternal · Folder: <code>Privacy Assessments/@{triggerBody()?['templateType']}/@{triggerBody()?['submissionId']}</code> · Name: <code>@{triggerBody()?['submissionId']}.docx</code> · Content: Word output from Action 1</li>
+          <li><strong>Action 3 — Send email:</strong> Office 365 Outlook "Send an email (V2)" — To: <code>privacyquestions@aecom.com</code> · Subject: <code>new @{triggerBody()?['templateType']} waiting for review and approval - @{triggerBody()?['submissionId']}</code> · Body: HTML summary with link to the SharePoint file · Attachment: Word file</li>
+          <li><strong>Action 4 — Respond:</strong> Status 200, body <code>{ "submissionId": "...", "sharePointUrl": "..." }</code></li>
+          <li>Copy the HTTP POST URL and paste it above. URL is stored in your browser's localStorage.</li>
+        </ol>
+      </details>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="hideConfig()">Cancel</button>
+        <button class="btn-primary" onclick="saveConfig()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assessment_data.js"></script>
+  <script>
+    // ═══════════════════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════════════════
+    let currentTemplate = null;   // key: PIA / DPIA / LIA / TIA
+    let answers = {};             // qid -> { answer, L, I, score, level, mitigation, notes }
+    let lastSubmission = null;
+
+    function getConfig() { try { return JSON.parse(localStorage.getItem('privacy_ops_cfg') || '{}'); } catch(e) { return {}; } }
+    function saveConfigData(c) { localStorage.setItem('privacy_ops_cfg', JSON.stringify(c)); }
+
+    function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    // ═══════════════════════════════════════════════════════════
+    // LANDING — render tiles
+    // ═══════════════════════════════════════════════════════════
+    function renderLanding() {
+      const tiles = [
+        { key: 'PIA',  when: '<strong>Use first.</strong> Required for any new process or significant change. Determines whether DPIA, LIA, or TIA is also needed.' },
+        { key: 'DPIA', when: '<strong>Triggered by PIA.</strong> Required when PIA flags high-risk processing (Art 35 GDPR, DPDP Significant DF, CPPA Risk Assessment).' },
+        { key: 'LIA',  when: '<strong>When relying on Legitimate Interest.</strong> Required before processing on the LI basis under GDPR Art 6(1)(f) and equivalents.' },
+        { key: 'TIA',  when: '<strong>When transferring data cross-border.</strong> Required for SCC-based transfers under Schrems II framework.' },
+      ];
+      const html = tiles.map(t => {
+        const d = ASSESSMENT_DATA[t.key];
+        const totalQ = d.sections.reduce((s, sec) => s + sec.questions.length, 0);
+        return `
+          <div class="template-tile" onclick="openTemplate('${t.key}')">
+            <div class="accent-bar"></div>
+            <div class="tile-key">${t.key}</div>
+            <div class="tile-name">${escapeHtml(d.name)}</div>
+            <div class="tile-sub">${escapeHtml(d.subtitle)}</div>
+            <div class="tile-stats">
+              <div class="tile-stat"><strong>${d.sections.length}</strong>Sections</div>
+              <div class="tile-stat"><strong>${totalQ}</strong>Questions</div>
+              <div class="tile-stat"><strong>5×5</strong>Rubric</div>
+            </div>
+            <div class="tile-when">${t.when}</div>
+            <div class="start-btn">Start ${t.key} →</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('template-grid').innerHTML = html;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // ASSESSMENT — render form
+    // ═══════════════════════════════════════════════════════════
+    function openTemplate(key) {
+      currentTemplate = key;
+      answers = {};
+      const data = ASSESSMENT_DATA[key];
+      document.getElementById('assess-key').textContent = key;
+      document.getElementById('assess-title').textContent = data.name;
+      document.getElementById('assess-sub').textContent = data.subtitle;
+      renderAssessmentSections(data);
+      switchView('assessment');
+      window.scrollTo(0, 0);
+    }
+
+    function renderAssessmentSections(data) {
+      const container = document.getElementById('assessment-sections');
+      let html = '';
+      data.sections.forEach((sec, idx) => {
+        const secId = `sec-${idx}`;
+        html += `<div class="form-section" id="${secId}">
+          <div class="form-section-header" onclick="toggleSection('${secId}')">
+            <h3>${idx+2}. ${escapeHtml(sec.title)} <span class="sect-meta">— ${sec.questions.length} question${sec.questions.length!==1?'s':''}</span></h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="form-section-body">
+            ${sec.questions.map(q => renderQuestion(q, sec.title)).join('')}
+          </div>
+        </div>`;
+      });
+      container.innerHTML = html;
+
+      // Update progress total
+      const total = data.sections.reduce((s, sec) => s + sec.questions.length, 0);
+      document.getElementById('progress-total').textContent = total;
+      updateProgress();
+    }
+
+    function renderQuestion(q, sectionTitle) {
+      const options = q.answers.map(a => `<option value="${escapeHtml(a.text)}">${escapeHtml(a.text)}</option>`).join('');
+      return `<div class="question-row" id="qrow-${q.qid}">
+        <div class="question-top">
+          <div class="qid-badge">${escapeHtml(q.qid)}</div>
+          <div class="question-text">${escapeHtml(q.question)}</div>
+          <select class="answer-select" data-qid="${escapeHtml(q.qid)}" data-section="${escapeHtml(sectionTitle)}" data-question="${escapeHtml(q.question)}" onchange="handleAnswerChange(this)">
+            <option value="">— Select an answer —</option>
+            ${options}
+          </select>
+        </div>
+        <div class="question-feedback" id="fb-${q.qid}"></div>
+        <div class="question-notes" id="notes-${q.qid}">
+          <label>Notes / Evidence (optional)</label>
+          <textarea data-qid="${escapeHtml(q.qid)}" oninput="handleNotesChange(this)" placeholder="e.g., reference to ROPA, DPA file, evidence URL..."></textarea>
+        </div>
+      </div>`;
+    }
+
+    function handleAnswerChange(selectEl) {
+      const qid = selectEl.dataset.qid;
+      const section = selectEl.dataset.section;
+      const question = selectEl.dataset.question;
+      const answerText = selectEl.value;
+
+      if (!answerText) {
+        delete answers[qid];
+        document.getElementById(`fb-${qid}`).className = 'question-feedback';
+        document.getElementById(`fb-${qid}`).innerHTML = '';
+        document.getElementById(`notes-${qid}`).className = 'question-notes';
+        selectEl.classList.remove('answered');
+        updateProgress();
+        return;
+      }
+
+      selectEl.classList.add('answered');
+
+      // Find answer details
+      const data = ASSESSMENT_DATA[currentTemplate];
+      let found = null;
+      for (const sec of data.sections) {
+        for (const q of sec.questions) {
+          if (q.qid === qid) {
+            found = q.answers.find(a => a.text === answerText);
+            break;
+          }
+        }
+        if (found) break;
+      }
+      if (!found) return;
+
+      const score = (found.L || 0) * (found.I || 0);
+      const level = score >= 15 ? 'Critical' : score >= 10 ? 'High' : score >= 5 ? 'Medium' : score >= 1 ? 'Low' : 'Not Assessed';
+
+      answers[qid] = {
+        qid, section, question,
+        answer: answerText,
+        L: found.L, I: found.I, score, level,
+        mitigation: found.mitigation || '',
+        notes: (answers[qid] && answers[qid].notes) || ''
+      };
+
+      // Render feedback
+      const fb = document.getElementById(`fb-${qid}`);
+      const cls = level.toLowerCase();
+      fb.className = `question-feedback shown ${cls === 'not assessed' ? '' : cls}`;
+      let inner = `<div class="fb-stats">
+        <span class="fb-stat">L: <strong>${found.L ?? '—'}</strong></span>
+        <span class="fb-stat">I: <strong>${found.I ?? '—'}</strong></span>
+        <span class="fb-stat">Score: <strong>${score || '—'}</strong></span>
+        ${score > 0 ? `<span class="fb-level ${cls}">${level}</span>` : ''}
+      </div>`;
+      if (found.mitigation) {
+        inner += `<div class="fb-mitigation-label">Mitigation / Remediation</div>
+                  <div class="fb-mitigation">${escapeHtml(found.mitigation)}</div>`;
+      }
+      fb.innerHTML = inner;
+
+      // Show notes field for anything Medium and above
+      document.getElementById(`notes-${qid}`).className = score >= 5 ? 'question-notes shown' : 'question-notes';
+
+      updateProgress();
+    }
+
+    function handleNotesChange(textareaEl) {
+      const qid = textareaEl.dataset.qid;
+      if (answers[qid]) {
+        answers[qid].notes = textareaEl.value;
+      }
+    }
+
+    function updateProgress() {
+      const data = ASSESSMENT_DATA[currentTemplate];
+      const total = data.sections.reduce((s, sec) => s + sec.questions.length, 0);
+      const answered = Object.keys(answers).length;
+      document.getElementById('progress-answered').textContent = answered;
+      document.getElementById('progress-total').textContent = total;
+      document.getElementById('progress-fill').style.width = (total > 0 ? (answered / total * 100) : 0) + '%';
+
+      const counts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
+      Object.values(answers).forEach(a => {
+        if (counts[a.level] !== undefined) counts[a.level]++;
+      });
+      document.getElementById('r-critical').textContent = counts.Critical;
+      document.getElementById('r-high').textContent = counts.High;
+      document.getElementById('r-medium').textContent = counts.Medium;
+      document.getElementById('r-low').textContent = counts.Low;
+
+      // Overall outcome
+      const box = document.getElementById('outcome-box');
+      const lvlEl = document.getElementById('outcome-level');
+      const actionEl = document.getElementById('outcome-action');
+      if (answered === 0) {
+        box.className = 'outcome-box none';
+        lvlEl.textContent = 'Not yet assessed';
+        actionEl.textContent = 'Begin answering questions to determine risk level.';
+      } else if (counts.Critical > 0) {
+        box.className = 'outcome-box critical';
+        lvlEl.textContent = 'Critical';
+        actionEl.textContent = 'Halt or escalate. Material legal exposure identified.';
+      } else if (counts.High > 0) {
+        box.className = 'outcome-box high';
+        lvlEl.textContent = 'High';
+        actionEl.textContent = 'Address within 30 days. Significant compliance or operational risk.';
+      } else if (counts.Medium > 0) {
+        box.className = 'outcome-box medium';
+        lvlEl.textContent = 'Medium';
+        actionEl.textContent = 'Address within 60-90 days.';
+      } else {
+        box.className = 'outcome-box low';
+        lvlEl.textContent = 'Low';
+        actionEl.textContent = 'Track and address in normal programme cycle.';
+      }
+
+      // Enable submit button: process setup required fields filled AND at least 50% answered
+      const requiredFields = ['f-processName','f-businessUnit','f-ownerName','f-ownerEmail','f-submitterEmail','f-purpose'];
+      const setupOk = requiredFields.every(id => document.getElementById(id).value.trim());
+      const progressOk = total > 0 && (answered / total) >= 0.5;
+      document.getElementById('submit-btn').disabled = !(setupOk && progressOk);
+    }
+
+    function toggleSection(id) {
+      document.getElementById(id).classList.toggle('collapsed');
+    }
+
+    function goBack() {
+      if (Object.keys(answers).length > 0) {
+        if (!confirm('Your responses will be lost. Are you sure?')) return;
+      }
+      switchView('landing');
+    }
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${name}`).classList.add('active');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // VALIDATION
+    // ═══════════════════════════════════════════════════════════
+    function validateSetup() {
+      const fields = [
+        { id: 'f-processName', label: 'Process Name' },
+        { id: 'f-businessUnit', label: 'Business Unit' },
+        { id: 'f-ownerName', label: 'Process Owner Name' },
+        { id: 'f-ownerEmail', label: 'Process Owner Email', email: true },
+        { id: 'f-submitterEmail', label: 'Submitter Email', email: true },
+        { id: 'f-purpose', label: 'Purpose of Processing' },
+      ];
+      let valid = true;
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const parent = el.closest('.intake-field');
+        const v = el.value.trim();
+        let ok = v.length > 0;
+        if (ok && f.email) ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+        if (!ok) { parent.classList.add('error'); valid = false; }
+        else parent.classList.remove('error');
+      });
+      return valid;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // SUBMIT
+    // ═══════════════════════════════════════════════════════════
+    function buildSubmissionPayload() {
+      // Generate submission ID: e.g., PIA-20260605-001 (date + counter)
+      const counter = parseInt(localStorage.getItem('priv_submission_counter') || '0') + 1;
+      localStorage.setItem('priv_submission_counter', counter);
+      const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const submissionId = `${currentTemplate}-${dateStr}-${String(counter).padStart(3, '0')}`;
+
+      const processInfo = {
+        processName: document.getElementById('f-processName').value.trim(),
+        processId: document.getElementById('f-processId').value.trim(),
+        businessUnit: document.getElementById('f-businessUnit').value.trim(),
+        status: document.getElementById('f-status').value,
+        ownerName: document.getElementById('f-ownerName').value.trim(),
+        ownerRole: document.getElementById('f-ownerRole').value.trim(),
+        ownerEmail: document.getElementById('f-ownerEmail').value.trim(),
+        submitterEmail: document.getElementById('f-submitterEmail').value.trim(),
+        purpose: document.getElementById('f-purpose').value.trim(),
+        description: document.getElementById('f-description').value.trim(),
+        systems: document.getElementById('f-systems').value.trim(),
+        locations: document.getElementById('f-locations').value.trim(),
+        volume: document.getElementById('f-volume').value.trim(),
+        duration: document.getElementById('f-duration').value.trim(),
+        linked: document.getElementById('f-linked').value.trim(),
+      };
+
+      const sortedAnswers = Object.values(answers).sort((a, b) => {
+        const order = { Critical: 0, High: 1, Medium: 2, Low: 3, 'Not Assessed': 4 };
+        return order[a.level] - order[b.level];
+      });
+
+      const counts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
+      sortedAnswers.forEach(a => { if (counts[a.level] !== undefined) counts[a.level]++; });
+      const data = ASSESSMENT_DATA[currentTemplate];
+      const totalQ = data.sections.reduce((s, sec) => s + sec.questions.length, 0);
+
+      let highestLevel = 'Not Assessed';
+      if (counts.Critical) highestLevel = 'Critical';
+      else if (counts.High) highestLevel = 'High';
+      else if (counts.Medium) highestLevel = 'Medium';
+      else if (counts.Low) highestLevel = 'Low';
+
+      const actionMap = {
+        'Critical': 'Halt or escalate. Material legal exposure identified.',
+        'High': 'Address within 30 days. Significant compliance or operational risk.',
+        'Medium': 'Address within 60-90 days.',
+        'Low': 'Track and address in normal programme cycle.',
+        'Not Assessed': 'Complete the assessment to determine action.'
+      };
+
+      return {
+        submissionId,
+        templateType: currentTemplate,
+        templateName: data.name,
+        submittedAt: new Date().toISOString(),
+        submitter: getConfig().displayName || processInfo.submitterEmail,
+        processInfo,
+        answers: sortedAnswers,
+        summary: {
+          totalQuestions: totalQ,
+          answered: sortedAnswers.length,
+          criticalCount: counts.Critical,
+          highCount: counts.High,
+          mediumCount: counts.Medium,
+          lowCount: counts.Low,
+          highestLevel,
+          recommendedAction: actionMap[highestLevel],
+        },
+        emailSubject: `new ${currentTemplate} waiting for review and approval - ${submissionId}`,
+        emailTo: 'privacyquestions@aecom.com'
+      };
+    }
+
+    async function submitAssessment() {
+      if (!validateSetup()) {
+        showToast('Please complete the required Process Setup fields', 'error');
+        document.getElementById('setup-section').classList.remove('collapsed');
+        document.querySelector('.intake-field.error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const payload = buildSubmissionPayload();
+      lastSubmission = payload;
+
+      const cfg = getConfig();
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      let backendOk = false;
+      let sharePointUrl = null;
+
+      if (cfg.flowUrl) {
+        try {
+          const res = await fetch(cfg.flowUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            backendOk = true;
+            try { const j = await res.json(); sharePointUrl = j.sharePointUrl || j.url || null; } catch(e) {}
+          } else {
+            console.error('Backend submission failed:', res.status, await res.text());
+          }
+        } catch (err) {
+          console.error('Submit error:', err);
+        }
+      }
+
+      payload.backendSubmitted = backendOk;
+      payload.sharePointUrl = sharePointUrl;
+
+      submitBtn.textContent = 'Submit to Privacy Office';
+      renderConfirmation(payload);
+      switchView('confirm');
+      window.scrollTo(0, 0);
+
+      if (!cfg.flowUrl) {
+        setTimeout(() => showToast('No flow URL configured — submission saved locally only. Configure to enable backend.', 'error'), 500);
+      } else if (!backendOk) {
+        setTimeout(() => showToast('Backend submission failed. Download the report and forward manually.', 'error'), 500);
+      } else {
+        setTimeout(() => showToast(`Submitted as ${payload.submissionId}`, 'success'), 500);
+      }
+    }
+
+    function renderConfirmation(payload) {
+      document.getElementById('conf-id').textContent = payload.submissionId;
+      document.getElementById('conf-submitter').textContent = payload.processInfo.submitterEmail || 'the submitter';
+      document.getElementById('conf-subject').textContent = payload.emailSubject;
+      document.getElementById('conf-overall').textContent = payload.summary.highestLevel;
+      document.getElementById('conf-action').textContent = payload.summary.recommendedAction;
+
+      const s = payload.summary;
+      const findings = `
+        <div class="findings-cell critical"><div class="fc-num">${s.criticalCount}</div><div class="fc-label">Critical</div></div>
+        <div class="findings-cell high"><div class="fc-num">${s.highCount}</div><div class="fc-label">High</div></div>
+        <div class="findings-cell medium"><div class="fc-num">${s.mediumCount}</div><div class="fc-label">Medium</div></div>
+        <div class="findings-cell low"><div class="fc-num">${s.lowCount}</div><div class="fc-label">Low</div></div>
+      `;
+      document.getElementById('conf-findings').innerHTML = findings;
+
+      const topMits = payload.answers.filter(a => a.level === 'Critical' || a.level === 'High').slice(0, 10);
+      if (topMits.length) {
+        document.getElementById('top-mitigations').style.display = 'block';
+        document.getElementById('mit-list').innerHTML = topMits.map(a => `
+          <div class="mit-item">
+            <span class="mit-qid">${escapeHtml(a.qid)}</span><span class="mit-pill ${a.level.toLowerCase()}">${a.level}</span>
+            <span class="mit-action">${escapeHtml(a.mitigation || '(no specific mitigation)')}</span>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('top-mitigations').style.display = 'none';
+      }
+    }
+
+    function downloadDraft() {
+      // Build payload but mark as draft
+      const draft = buildSubmissionPayload();
+      draft.submissionId = `DRAFT-${draft.submissionId}`;
+      const blob = new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${draft.submissionId}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadFinalReport() {
+      if (!lastSubmission) return;
+      const blob = new Blob([JSON.stringify(lastSubmission, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${lastSubmission.submissionId}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function startNew() {
+      answers = {};
+      currentTemplate = null;
+      lastSubmission = null;
+      ['f-processName','f-processId','f-businessUnit','f-ownerName','f-ownerRole','f-ownerEmail','f-submitterEmail','f-purpose','f-description','f-systems','f-locations','f-volume','f-duration','f-linked'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      switchView('landing');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // CONFIG MODAL
+    // ═══════════════════════════════════════════════════════════
+    function showConfig() {
+      const c = getConfig();
+      document.getElementById('cfg-flow-url').value = c.flowUrl || '';
+      document.getElementById('cfg-display-name').value = c.displayName || '';
+      document.getElementById('config-modal').classList.add('shown');
+    }
+    function hideConfig() { document.getElementById('config-modal').classList.remove('shown'); }
+    function saveConfig() {
+      const flowUrl = document.getElementById('cfg-flow-url').value.trim();
+      const displayName = document.getElementById('cfg-display-name').value.trim();
+      saveConfigData({ flowUrl, displayName });
+      hideConfig();
+      showToast('Configuration saved', 'success');
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast shown ${type || ''}`;
+      setTimeout(() => t.classList.remove('shown'), 3500);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════════════════════════
+    // Listen for changes to required setup fields to update submit button
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLanding();
+      // After view is loaded, also wire up setup field listeners
+      ['f-processName','f-businessUnit','f-ownerName','f-ownerEmail','f-submitterEmail','f-purpose'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateProgress);
+      });
+    });
+  </script>
+</body>
+</html>
